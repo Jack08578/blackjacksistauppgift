@@ -1,6 +1,8 @@
-﻿//Methoder.Medelande(" välkommen  till  blackjack ");
+﻿using System.ComponentModel;
 
-//Methoder.Medelande("registera ditt namn ");
+Methoder.Medelande(" välkommen  till  blackjack ");
+
+Methoder.Medelande("registera ditt namn ");
 Random utdelare = new Random();
 
 string namn = Console.ReadLine();
@@ -17,7 +19,15 @@ Methoder.Medelande(" är du redo för blackjack " + namn + " ");
 while (true)
 {
 kortorten();
+AddCards();
+if (totalcards > 21) 
+    {
+        System.Console.WriteLine("Du är tjock!");
+        break;
+    }
+
 System.Console.WriteLine(" " + "skriv in om du vill hit eller stand");
+
 string input= Console.ReadLine();
 
 if(input == "hit")
@@ -27,12 +37,9 @@ if(input == "hit")
 }
 else if(input == "stand")
 {
-    
+    System.Console.WriteLine( " dina kort är " + totalcards);
+    break;
 }
-
-
-
-
 
 
 }
@@ -58,6 +65,7 @@ void Stand()
 }
 void AddCards()
 {
+    totalcards = 0;
     for(int i = 0; i < kort.Count; i++)
     {
         totalcards += kort[i];
