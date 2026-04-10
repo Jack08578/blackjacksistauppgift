@@ -12,9 +12,16 @@ kort.Add(utdelare.Next(1, 12));
 
 int totalcards = 0;
 
+delare dator = new delare();
+Methoder.Medelande("är du redo för blackjack " + namn + " ");
 
-Methoder.Medelande(" är du redo för blackjack " + namn + " ");
+Console.WriteLine("korten delas ut:");
 
+kort.Add(utdelare.Next(1, 12));
+dator.DraKort();
+kort.Add(utdelare.Next(1, 12));
+dator.DraKort();
+System.Console.WriteLine("Delarens öppna kort " + dator.kort[0] + " och ett dolt kort ");
 
 while (true)
 {
@@ -41,7 +48,18 @@ else if(input == "stand")
     break;
 }
 
+if(totalcards >= 21)
+    {
+        dator.Spela();
+        
+        Console.WriteLine("Resultat");
 
+        if(dator.totalcards > 21)
+        {
+            Console.WriteLine(" du vann dealern blev tjock ");
+        }
+        
+    }
 }
 
 void Hit()
