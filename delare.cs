@@ -23,7 +23,8 @@ using System.Threading.Tasks;
         RaknaPoang();
     }
     public void Spela()
-    {
+    { 
+        Thread.Sleep(2000); 
         Console.WriteLine("delarens tur");
     
         while (totalcards < 17)
@@ -31,12 +32,17 @@ using System.Threading.Tasks;
             Console.WriteLine("Delaren drar ett kort");
             DraKort(); 
         }
+
+        Thread.Sleep(2000);
         Console.WriteLine("delarens kort");
+
         for(int i = 0; i < kort.Count; i++)
         {
-            Console.WriteLine(i + " ");
+            Console.WriteLine(kort[i]);
         }
-        Console.WriteLine(" delarens slutpoäng " + totalcards);
+
+       Thread.Sleep(2000);
+       Console.WriteLine(" delarens slutpoäng " + totalcards);
 
         if( totalcards > 21)
         {
