@@ -33,20 +33,20 @@ using System.Threading.Tasks;
             DraKort(); 
         }
 
-        Thread.Sleep(2000);
+        
         Console.WriteLine("delarens kort");
 
         for(int i = 0; i < kort.Count; i++)
         {
-            Console.WriteLine(kort[i]);
+           Thread.Sleep(1000); Console.WriteLine(kort[i]);
         }
 
-       Thread.Sleep(2000);
+       Thread.Sleep(1000);
        Console.WriteLine(" delarens slutpoäng " + totalcards);
 
         if( totalcards > 21)
         {
-            Console.WriteLine("du är tjock");
+            Console.WriteLine("datorn är tjock");
         }
     }
     }
