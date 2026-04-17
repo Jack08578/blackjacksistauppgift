@@ -20,10 +20,16 @@ delare dator = new delare();
 Thread.Sleep(1000);
 Methoder.Medelande("är du redo för blackjack " + namn + " ");
 
+
+
 Thread.Sleep(1000);
 Console.WriteLine(" du har " + pengar + " kr att spela med ");
 Console.WriteLine("hur mycket pengar vill du satsa?");
 insats = int.Parse(Console.ReadLine());
+if(insats > 100)
+{
+    Console.WriteLine(" du är för fattig cp ta hand om din ekonomi eller ta ett lån ");
+}
 
 Thread.Sleep(1000);
 Console.WriteLine("korten delas ut:");
@@ -43,6 +49,7 @@ while (true)
     if (totalcards > 21)
     {
         Console.WriteLine("Du är tjock!");
+        pengar -= insats;
         break;
     }
 
@@ -91,11 +98,7 @@ if (totalcards <= 21)
 
     }
 }
-else 
-{
-    Console.WriteLine("du blev tjock");
-    pengar -= insats;
-}
+
 Thread.Sleep(1000);
 Console.WriteLine("spelet är över du har " + pengar + " kr kvar ");
 
