@@ -6,7 +6,6 @@ using System.Threading.Tasks;
      
     class delare
     {
-     Random delaren =  new Random();
      public List<int> kort = new List<int>();
      public int totalcards = 0;
      public void RaknaPoang()
@@ -19,7 +18,7 @@ using System.Threading.Tasks;
     }
     public void DraKort()
     {
-        kort.Add(delaren.Next(1, 12));
+        kort.Add(Random.Shared.Next(1, 12));
         RaknaPoang();
     }
     public void Spela()
