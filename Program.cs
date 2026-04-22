@@ -104,7 +104,7 @@ Console.WriteLine("spelet är över du har " + plånboken.pengar + " kr kvar ");
         break;
     }
 
-Thread.Sleep(3000);
+Thread.Sleep(2200);
 Console.Clear();
 Console.WriteLine("vill du fortsätta att betta en runda till eller ta ut (ja/nej)");
 string fortsätta = Console.ReadLine();
