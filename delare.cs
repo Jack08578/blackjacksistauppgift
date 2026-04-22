@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
      
-    class delare
+    class Delare
     {
      public List<int> kort = new List<int>();
      public int totalcards = 0;

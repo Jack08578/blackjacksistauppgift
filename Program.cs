@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.ConstrainedExecution;
 
-
+Console.Clear();
 Methoder.Medelande(" välkommen  till  blackjack ");
 
 Thread.Sleep(1000);
@@ -11,25 +11,20 @@ Random utdelare = new Random();
 string namn = Console.ReadLine();
 List<int> kort = new List<int>();
 
-
 int totalcards = 0;
-int pengar = 100;
-int insats = 0;
 
-delare dator = new delare();
+Plånbok plånboken = new Plånbok();
+
 Thread.Sleep(1000);
 Methoder.Medelande("är du redo för blackjack " + namn + " ");
-
-
-
-Thread.Sleep(1000);
-Console.WriteLine(" du har " + pengar + " kr att spela med ");
-Console.WriteLine("hur mycket pengar vill du satsa?");
-insats = int.Parse(Console.ReadLine());
-if(insats > 100)
+while (!plånboken.Ärpank())
 {
-    Console.WriteLine(" du är för fattig cp ta hand om din ekonomi eller ta ett lån ");
-}
+    kort.Clear();
+    totalcards = 0;
+    Delare dator = new Delare();
+
+    plånboken.Frågainsats();
+
 
 Thread.Sleep(1000);
 Console.WriteLine("korten delas ut:");
@@ -49,7 +44,7 @@ while (true)
     if (totalcards > 21)
     {
         Console.WriteLine("Du är tjock!");
-        pengar -= insats;
+        plånboken.Förlust();
         break;
     }
 
@@ -80,17 +75,17 @@ if (totalcards <= 21)
     if (dator.totalcards > 21)
     {
         Console.WriteLine(" du vann dealern blev tjock ");
-        pengar += insats;
+        plånboken.Vinst();
     }
     else if (totalcards > dator.totalcards)
     {
         Console.WriteLine("du vann över dealern");
-        pengar += insats;
+        plånboken.Vinst();
     }
     else if (totalcards < dator.totalcards)
     {
         Console.WriteLine("dealer vinner, du förlora");
-        pengar -= insats;
+        plånboken.Förlust();
     }
     else if (totalcards == dator.totalcards)
     {
@@ -99,10 +94,27 @@ if (totalcards <= 21)
     }
 }
 
+
 Thread.Sleep(1000);
-Console.WriteLine("spelet är över du har " + pengar + " kr kvar ");
+Console.WriteLine("spelet är över du har " + plånboken.pengar + " kr kvar ");
 
+    if (plånboken.Ärpank())
+    {
+        Console.WriteLine("spelet är slut du har inga pengar kvar");
+        break;
+    }
 
+Thread.Sleep(3000);
+Console.Clear();
+Console.WriteLine("vill du fortsätta att betta en runda till eller ta ut (ja/nej)");
+string fortsätta = Console.ReadLine();
+if(fortsätta != "ja")
+    {
+        Console.WriteLine(" du har tagit ut " + plånboken.pengar);
+        break;
+    }
+
+}
 void Hit()
 {
     kort.Add(utdelare.Next(1, 12));
