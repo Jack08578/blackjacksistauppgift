@@ -11,14 +11,26 @@ using System.Threading.Tasks;
      public void RaknaPoang()
     {
         totalcards = 0;
-        for (int i = 0; i < kort.Count; i++)
+
+        int antalEss = 0;
+        foreach( int k in kort)
         {
-            totalcards += kort[i];
+            totalcards += k;
+            if(k == 11)
+            {
+                antalEss++;
+            }
         }
+            while( totalcards > 21 && antalEss > 0)
+            {
+                totalcards -= 10;
+                antalEss--;
+            }
+        
     }
     public void DraKort()
     {
-        kort.Add(Random.Shared.Next(1, 12));
+        kort.Add(Kortlek.DraKort());
         RaknaPoang();
     }
     public void Spela()

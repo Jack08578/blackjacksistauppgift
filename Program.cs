@@ -1,12 +1,13 @@
-﻿using System.ComponentModel;
-using System.Runtime.ConstrainedExecution;
-
+﻿
 Console.Clear();
+
+Kortlek.Blandany();
+
 Methoder.Medelande(" välkommen  till  blackjack ");
 
 Thread.Sleep(1000);
 Methoder.Medelande("registera ditt namn ");
-Random utdelare = new Random();
+
 
 string namn = Console.ReadLine();
 List<int> kort = new List<int>();
@@ -30,17 +31,20 @@ Thread.Sleep(1000);
 Console.WriteLine("korten delas ut:");
 
 Thread.Sleep(1000);
-kort.Add(utdelare.Next(1, 12));
+kort.Add(Kortlek.DraKort());
 dator.DraKort();
-kort.Add(utdelare.Next(1, 12));
+kort.Add(Kortlek.DraKort());
 dator.DraKort();
+
 Thread.Sleep(1000);
 Console.WriteLine("Delarens öppna kort " + dator.kort[0] + " och ett dolt kort ");
 
 while (true)
 {
-    kortorten();
+    
     AddCards();
+    kortorten();
+
     if (totalcards > 21)
     {
         Console.WriteLine("Du är tjock!");
@@ -51,7 +55,7 @@ while (true)
     Thread.Sleep(1000);
     Console.WriteLine(" " + "skriv in om du vill hit eller stand");
 
-    string input = Console.ReadLine();
+    string input = Console.ReadLine().ToLower();
 
     if (input == "hit")
     {
@@ -96,7 +100,7 @@ if (totalcards <= 21)
 
 
 Thread.Sleep(1000);
-Console.WriteLine("spelet är över du har " + plånboken.pengar + " kr kvar ");
+Console.WriteLine("spelet är över du har " + plånboken.Pengar + " kr kvar ");
 
     if (plånboken.Ärpank())
     {
@@ -106,18 +110,22 @@ Console.WriteLine("spelet är över du har " + plånboken.pengar + " kr kvar ");
 
 Thread.Sleep(2200);
 Console.Clear();
+
 Console.WriteLine("vill du fortsätta att betta en runda till eller ta ut (ja/nej)");
-string fortsätta = Console.ReadLine();
+string fortsätta = Console.ReadLine().ToLower();
+
 if(fortsätta != "ja")
     {
-        Console.WriteLine(" du har tagit ut " + plånboken.pengar);
+        Console.WriteLine(" du har tagit ut " + plånboken.Pengar + "kr");
+        Console.WriteLine(" din skuld att betala tillbaka är " + plånboken.Lånar * 1.25 + " kr ");
+        Console.WriteLine(" din totala vinst blir " + (plånboken.Pengar - plånboken.Lånar * 1.25) + " kr");
         break;
     }
 
 }
 void Hit()
 {
-    kort.Add(utdelare.Next(1, 12));
+    kort.Add(Kortlek.DraKort());
 }
 void kortorten()
 {
@@ -127,19 +135,26 @@ void kortorten()
         Console.Write(kort[i]);
         Console.Write(" , ");
     }
+    Console.WriteLine(" Poäng: " + totalcards);
 }
-void Stand()
-{
-    for (int i = 0; i < kort.Count; i++)
-    {
 
-    }
-}
 void AddCards()
 {
+    int AntalEss = 0;
     totalcards = 0;
     for (int i = 0; i < kort.Count; i++)
     {
         totalcards += kort[i];
+
+        if(kort[i] == 11)
+        {
+            AntalEss++;
+        }
+    }
+
+    while(totalcards > 21 && AntalEss > 0)
+    {
+        totalcards -= 10;
+        AntalEss--;
     }
 }
