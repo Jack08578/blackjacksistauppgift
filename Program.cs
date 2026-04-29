@@ -117,8 +117,8 @@ string fortsätta = Console.ReadLine().ToLower();
 if(fortsätta != "ja")
     {
         Console.WriteLine(" du har tagit ut " + plånboken.Pengar + "kr");
-        Console.WriteLine(" din skuld att betala tillbaka är " + plånboken.Lånar * 1.25 + " kr ");
-        Console.WriteLine(" din totala vinst blir " + (plånboken.Pengar - plånboken.Lånar * 1.25) + " kr");
+        Console.WriteLine(" din skuld att betala tillbaka är " + plånboken.Lånar * 1.67 + " kr ");
+        Console.WriteLine(" din totala vinst blir " + (plånboken.Pengar - plånboken.Lånar * 1.67) + " kr");
         break;
     }
 

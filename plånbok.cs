@@ -1,6 +1,6 @@
 
 
-class Plånbok
+public class Plånbok
 {
     private int pengar = 100;
     private int insats = 0;
@@ -24,7 +24,7 @@ class Plånbok
             {
                 Console.WriteLine(" hur mycket vill du lägga in");
                 lånar = int.Parse(Console.ReadLine());
-                if(lånar > 100000)
+                if(lånar > 1000000)
                     {
                         Console.WriteLine("du får för mycket skulder");
                     }
