@@ -89,7 +89,7 @@ public class Spelare
     }
     public void VisaKort()
     {
-        Console.Write("Namn" + "s " + kort );
+        Console.Write(Namn + "s kort: ");
         for (int i = 0; i < Kort.Count; i++)
         {
             Console.Write(Kort[i] + " , ");

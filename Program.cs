@@ -6,155 +6,168 @@ Kortlek.Blandany();
 Methoder.Medelande(" välkommen  till  blackjack ");
 
 Thread.Sleep(1000);
-Methoder.Medelande("registera ditt namn ");
 
+Console.WriteLine(" hur många ska spela? 1-4 ");
+int antalSpelare = int.Parse(Console.ReadLine());
 
-string namn = Console.ReadLine();
-List<int> kort = new List<int>();
-
-int totalcards = 0;
-
-Plånbok plånboken = new Plånbok();
-
-Thread.Sleep(1000);
-Methoder.Medelande("är du redo för blackjack " + namn + " ");
-while (!plånboken.Ärpank())
+while (antalSpelare < 1 || antalSpelare > 4)
 {
-    kort.Clear();
-    totalcards = 0;
-    Delare dator = new Delare();
+    Console.WriteLine(" Du måste välja 1, 2, 3 eller 4 spelare.");
+    antalSpelare = int.Parse(Console.ReadLine());
+}
 
-    plånboken.Frågainsats();
+List<Spelare> spelareLista = new List<Spelare>();
+
+for (int i = 0; i < antalSpelare; i++)
+{
+    Console.WriteLine("registera namn för spelare " + (i + 1) + ":");
+    string namn = Console.ReadLine();
+    Spelare nySpelare = new Spelare(namn);
+    spelareLista.Add(nySpelare);
+}
+while (true) 
+{
+for (int i = spelareLista.Count - 1; i >= 0; i--)
+    {
+        if (spelareLista[i].Plånboken.Ärpank())
+        {
+            Console.WriteLine(spelareLista[i].Namn + " är pank och åker ut ");
+            spelareLista.RemoveAt(i);
+        }
+    }
+   if (spelareLista.Count == 0)
+    {
+        Console.WriteLine(" Alla är panka, spelet är slut ");
+        break;
+    }
+    foreach (Spelare s in spelareLista)
+    {
+        Console.WriteLine(s.Namn + "s tur att satsa ");
+        s.Plånboken.Frågainsats();
+        s.Tömkort(); 
+    }
+
+    Delare dator = new Delare();
 
 
 Thread.Sleep(1000);
 Console.WriteLine("korten delas ut:");
 
-Thread.Sleep(1000);
-kort.Add(Kortlek.DraKort());
-dator.DraKort();
-kort.Add(Kortlek.DraKort());
-dator.DraKort();
+foreach (Spelare s in spelareLista)
+    {
+        s.DraKort();
+        s.DraKort();
+    }
+    dator.DraKort();
+    dator.DraKort();
 
 Thread.Sleep(1000);
 Console.WriteLine("Delarens öppna kort " + dator.kort[0] + " och ett dolt kort ");
 
-while (true)
-{
-    
-    AddCards();
-    kortorten();
-
-    if (totalcards > 21)
+foreach (Spelare s in spelareLista)
     {
-        Console.WriteLine("Du är tjock!");
-        plånboken.Förlust();
-        break;
+        Console.WriteLine( s.Namn + "s tur ");
+        
+        while (s.ÄrTjock == false && s.HarStannat == false)
+        {
+            s.VisaKort(); 
+            
+            Thread.Sleep(1000);
+            Console.WriteLine(" skriv in om du vill hit eller stand");
+
+            string input = Console.ReadLine().ToLower();
+
+            if (input == "hit")
+            {
+                s.DraKort(); 
+                
+                if (s.TotalCards > 21) 
+                {
+                    s.VisaKort();
+                    Console.WriteLine("Du är tjock!");
+                    s.Plånboken.Förlust();
+                }
+            }
+            else if (input == "stand")
+            {
+                s.HarStannat = true;
+                Console.WriteLine(" dina kort är " + s.TotalCards);
+            }
+        }
     }
 
-    Thread.Sleep(1000);
-    Console.WriteLine(" " + "skriv in om du vill hit eller stand");
 
-    string input = Console.ReadLine().ToLower();
-
-    if (input == "hit")
+bool nagonKvar = false;
+    foreach (Spelare s in spelareLista)
     {
-        Hit();
-
+        if (s.ÄrTjock == false) 
+        {
+            nagonKvar = true;
+        }
     }
-    else if (input == "stand")
+
+    if (nagonKvar == true)
     {
-        Console.WriteLine(" dina kort är " + totalcards);
-        break;
+        dator.Spela();
     }
-}
-
-
-if (totalcards <= 21)
-{
-    dator.Spela();
 
     Thread.Sleep(1000); Console.WriteLine("Resultat");
 
-    if (dator.totalcards > 21)
+   foreach (Spelare s in spelareLista)
     {
-        Console.WriteLine(" du vann dealern blev tjock ");
-        plånboken.Vinst();
-    }
-    else if (totalcards > dator.totalcards)
-    {
-        Console.WriteLine("du vann över dealern");
-        plånboken.Vinst();
-    }
-    else if (totalcards < dator.totalcards)
-    {
-        Console.WriteLine("dealer vinner, du förlora");
-        plånboken.Förlust();
-    }
-    else if (totalcards == dator.totalcards)
-    {
-        Console.WriteLine("det blev oavgjort");
-
-    }
-}
-
-
-Thread.Sleep(1000);
-Console.WriteLine("spelet är över du har " + plånboken.Pengar + " kr kvar ");
-
-    if (plånboken.Ärpank())
-    {
-        Console.WriteLine("spelet är slut du har inga pengar kvar");
-        break;
+        if (s.ÄrTjock == true)
+        {
+             
+        }
+        else if (dator.totalcards > 21)
+        {
+            Console.WriteLine(s.Namn + " vann! Dealern blev tjock ");
+            s.Plånboken.Vinst();
+        }
+        else if (s.TotalCards > dator.totalcards)
+        {
+            Console.WriteLine(s.Namn + " vann över dealern");
+            s.Plånboken.Vinst();
+        }
+        else if (s.TotalCards < dator.totalcards)
+        {
+            Console.WriteLine("dealer vinner, " + s.Namn + " förlora");
+            s.Plånboken.Förlust();
+        }
+        else if (s.TotalCards == dator.totalcards)
+        {
+            Console.WriteLine("det blev oavgjort för " + s.Namn);
+        }
     }
 
 Thread.Sleep(2200);
 Console.Clear();
+Thread.Sleep(1000);
 
-Console.WriteLine("vill du fortsätta att betta en runda till eller ta ut (ja/nej)");
-string fortsätta = Console.ReadLine().ToLower();
-
-if(fortsätta != "ja")
+    foreach (Spelare s in spelareLista)
     {
-        Console.WriteLine(" du har tagit ut " + plånboken.Pengar + "kr");
-        Console.WriteLine(" din skuld att betala tillbaka är " + plånboken.Lånar * 1.67 + " kr ");
-        Console.WriteLine(" din totala vinst blir " + (plånboken.Pengar - plånboken.Lånar * 1.67) + " kr");
-        break;
+        Console.WriteLine("spelet är över, " + s.Namn + " har " + s.Plånboken.Pengar + " kr kvar ");
     }
 
-}
-void Hit()
-{
-    kort.Add(Kortlek.DraKort());
-}
-void kortorten()
-{
-    Console.Write("dina kort:" + " ");
-    for (int i = 0; i < kort.Count; i++)
+for (int i = spelareLista.Count - 1; i >= 0; i--)
     {
-        Console.Write(kort[i]);
-        Console.Write(" , ");
-    }
-    Console.WriteLine(" Poäng: " + totalcards);
-}
+        Console.WriteLine(spelareLista[i].Namn + ", vill du fortsätta att betta en runda till eller ta ut? (ja/nej)");
+        string fortsätta = Console.ReadLine().ToLower();
 
-void AddCards()
-{
-    int AntalEss = 0;
-    totalcards = 0;
-    for (int i = 0; i < kort.Count; i++)
-    {
-        totalcards += kort[i];
-
-        if(kort[i] == 11)
+        if (fortsätta != "ja")
         {
-            AntalEss++;
+            Console.WriteLine("\n" + spelareLista[i].Namn + " har tagit ut " + spelareLista[i].Plånboken.Pengar + "kr");
+            Console.WriteLine(spelareLista[i].Namn + "s skuld att betala tillbaka är " + (spelareLista[i].Plånboken.Lånar * 1.67) + " kr ");
+            Console.WriteLine(spelareLista[i].Namn + "s totala vinst blir " + (spelareLista[i].Plånboken.Pengar - spelareLista[i].Plånboken.Lånar * 1.67) + " kr");
+            
+            spelareLista.RemoveAt(i);
         }
     }
-
-    while(totalcards > 21 && AntalEss > 0)
+    
+    if (spelareLista.Count == 0)
     {
-        totalcards -= 10;
-        AntalEss--;
+        Console.WriteLine("Alla spelare har lämnat. Spelet avslutas!");
+        break; 
     }
 }
+
