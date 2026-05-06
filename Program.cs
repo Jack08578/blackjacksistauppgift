@@ -3,7 +3,7 @@ Console.Clear();
 
 Kortlek.Blandany();
 
-Methoder.Medelande(" välkommen  till  blackjack ");
+Console.WriteLine(" välkommen  till  blackjack ");
 
 Thread.Sleep(1000);
 
