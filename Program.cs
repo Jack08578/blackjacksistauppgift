@@ -5,7 +5,7 @@ Kortlek.Blandany();
 
 Console.ForegroundColor = ConsoleColor.Cyan;
 Console.WriteLine("-----------------------------------------");
-Console.WriteLine("       VÄLKOMMEN TILL BLACKJACK         ");
+Console.WriteLine("        VÄLKOMMEN TILL BLACKJACK         ");
 Console.WriteLine("-----------------------------------------");
 Console.ResetColor();
 
@@ -89,8 +89,11 @@ foreach (Spelare s in spelareLista)
     dator.DraKort();
     dator.DraKort();
 
-Thread.Sleep(1000);
+Thread.Sleep(2000);
 Console.WriteLine("Delarens öppna kort " + "["  + dator.kort[0] + "]" + " och ett dolt kort ");
+
+Thread.Sleep(2500);
+Console.Clear();
 
 foreach (Spelare s in spelareLista)
     {
@@ -142,6 +145,9 @@ bool nagonKvar = false;
         }
     }
 
+Thread.Sleep(1000);
+Console.Clear();
+
     if (nagonKvar == true)
     {
         Console.WriteLine("-----------------------------------------");
@@ -152,7 +158,8 @@ bool nagonKvar = false;
         dator.Spela();
     }
 
-    Thread.Sleep(1000); 
+    Thread.Sleep(2000); 
+    Console.Clear();
     Console.WriteLine("-----------------------------------------");
     Console.ForegroundColor = ConsoleColor.Yellow;
     Console.WriteLine("                RESULTAT                 ");
@@ -197,7 +204,7 @@ bool nagonKvar = false;
         }
     }
 
-    Thread.Sleep(3000);
+    Thread.Sleep(4000);
     Console.Clear();
     Console.ForegroundColor = ConsoleColor.Cyan;
     Console.WriteLine("-----------------------------------------");
