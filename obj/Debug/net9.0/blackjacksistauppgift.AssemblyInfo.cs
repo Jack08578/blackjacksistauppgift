@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("blackjacksistauppgift")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d20eaf4bcca146d4a99bd804df6468f36ebe596")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1b70c47702399c0a5fa3f62444b1fe67c4323f5c")]
 [assembly: System.Reflection.AssemblyProductAttribute("blackjacksistauppgift")]
 [assembly: System.Reflection.AssemblyTitleAttribute("blackjacksistauppgift")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
